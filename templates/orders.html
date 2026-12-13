@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Pesanan - Warung Digital{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Pesanan</h1><p class="sub" style="margin:0">{{ orders|length }} pesanan tercatat.</p></div>
+  {% if session.role == 'admin' %}<a class="btn" href="{{ url_for('order_new') }}">Buat pesanan</a>{% endif %}
+</div>
+{% if orders %}
+<div class="scroll"><table>
+  <tr><th>#</th><th>Pelanggan</th><th>Meja</th><th>Menu</th><th class="num">Jumlah</th>
+      <th class="num">Total</th><th>Status</th>{% if session.role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+  {% for o in orders %}
+  <tr><td>{{ o.id }}</td><td>{{ o.customer }}</td><td>{{ o.table_no }}</td><td>{{ o.menu_name }}</td>
+      <td class="num">{{ o.qty }}</td><td class="num">Rp {{ "{:,}".format(o.total).replace(",", ".") }}</td>
+      <td><span class="status {{ o.status }}">{{ o.status }}</span></td>
+      {% if session.role == 'admin' %}
+      <td><div class="actions">
+        <a class="btn ghost sm" href="{{ url_for('order_edit', order_id=o.id) }}">Ubah</a>
+        <form method="post" action="{{ url_for('order_delete', order_id=o.id) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn danger sm" type="submit">Hapus</button>
+        </form></div></td>
+      {% endif %}</tr>
+  {% endfor %}
+</table></div>
+{% else %}<div class="empty">Belum ada pesanan masuk.</div>{% endif %}
+{% endblock %}

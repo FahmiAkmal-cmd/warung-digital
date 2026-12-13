@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - Warung Digital{% endblock %}
+{% block content %}
+<div class="error-page">
+  <p class="code">{{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p class="sub">{{ msg }}</p>
+  <a class="btn" href="{{ url_for('dashboard') }}">Kembali ke dashboard</a>
+</div>
+{% endblock %}

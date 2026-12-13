@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Masuk - Warung Digital{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <form class="login-box" method="post">
+    <h1>Warung Digital</h1>
+    <p class="sub">Masuk untuk mengelola menu dan pesanan.</p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}<div class="flash {{ cat }}" role="alert">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <div class="form-actions"><button class="btn" type="submit">Masuk</button></div>
+  </form>
+</div>
+{% endblock %}

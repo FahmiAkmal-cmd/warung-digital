@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.git
+.gitignore
+.env
+*.db
+data/
+venv/
+.venv/
+.vscode/
+screenshots/
+README.md
+Dockerfile
+.dockerignore

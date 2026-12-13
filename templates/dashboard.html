@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Warung Digital{% endblock %}
+{% block content %}
+<h1>Halo, {{ session.username }}</h1>
+<p class="sub">Ringkasan restoran hari ini.</p>
+<div class="stats">
+  <div class="stat"><b>{{ stats.menu }}</b><span>Item menu</span></div>
+  <div class="stat"><b>{{ stats.orders }}</b><span>Total pesanan</span></div>
+  <div class="stat hl"><b>{{ stats.active }}</b><span>Pesanan perlu ditangani</span></div>
+  <div class="stat"><b>Rp {{ "{:,}".format(stats.revenue).replace(",", ".") }}</b><span>Pendapatan (pesanan selesai)</span></div>
+</div>
+<div class="head"><h2>Pesanan terbaru</h2><a href="{{ url_for('order_list') }}">Lihat semua pesanan</a></div>
+{% if recent %}
+<div class="scroll"><table>
+  <tr><th>#</th><th>Pelanggan</th><th>Meja</th><th>Menu</th><th class="num">Jumlah</th><th>Status</th></tr>
+  {% for o in recent %}
+  <tr><td>{{ o.id }}</td><td>{{ o.customer }}</td><td>{{ o.table_no }}</td><td>{{ o.menu_name }}</td>
+      <td class="num">{{ o.qty }}</td><td><span class="status {{ o.status }}">{{ o.status }}</span></td></tr>
+  {% endfor %}
+</table></div>
+{% else %}<div class="empty">Belum ada pesanan.</div>{% endif %}
+{% endblock %}

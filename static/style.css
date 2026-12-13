@@ -1,0 +1,74 @@
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --ink:#18262b; --muted:#5d6e73; --line:#dbe2e0;
+  --pine:#23594b; --pine-dark:#17413a; --chili:#c2332b; --gold:#b7791f;
+  --ok-bg:#e3f1ec; --err-bg:#fbe6e4;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#10181b; --surface:#182226; --ink:#e8efed; --muted:#97a9ad; --line:#2a393e;
+    --pine:#4aa38c; --pine-dark:#6cc3ab; --chili:#ec6a61; --gold:#e0a84a;
+    --ok-bg:#16332c; --err-bg:#3a1f1d; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5}
+a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.topbar{background:var(--pine-dark);color:#fff;display:flex;flex-wrap:wrap;gap:8px 24px;
+  align-items:center;padding:12px 24px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;font-weight:700;
+  letter-spacing:.2px;margin-right:auto}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap}
+.topbar nav a{color:#dcebe6;text-decoration:none;padding:6px 12px;border-radius:6px}
+.topbar nav a:hover,.topbar nav a.active{background:rgba(255,255,255,.14);color:#fff}
+.who{display:flex;gap:10px;align-items:center;font-size:.92rem}
+.badge{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.78rem;font-weight:600;
+  background:#e8efed;color:#18262b}
+.badge.admin{background:var(--gold);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.9rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  flex-wrap:wrap;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:28px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.stat b{display:block;font-size:1.7rem;font-family:Georgia,serif}
+.stat span{color:var(--muted);font-size:.9rem}
+.stat.hl{border-left:5px solid var(--chili)}
+table{width:100%;border-collapse:collapse;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.scroll{overflow-x:auto}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{background:var(--pine);color:#fff;font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+.btn{display:inline-block;background:var(--pine);color:#fff;border:0;border-radius:6px;
+  padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--pine-dark)}
+.btn.ghost{background:transparent;color:var(--pine);border:1px solid var(--pine)}
+.btn.danger{background:var(--chili)}
+.btn.sm{padding:3px 10px;font-size:.85rem}
+.topbar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.actions{display:flex;gap:6px}
+.actions form{margin:0}
+form.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  padding:24px;max-width:520px}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;
+  font:inherit;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-actions{margin-top:22px;display:flex;gap:10px}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:16px;border-left:4px solid}
+.flash.ok{background:var(--ok-bg);border-color:var(--pine)}
+.flash.error{background:var(--err-bg);border-color:var(--chili)}
+.status{font-weight:600}
+.status.Baru{color:var(--gold)} .status.Diproses{color:var(--pine)}
+.status.Selesai{color:var(--muted)} .status.Dibatalkan{color:var(--chili)}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--surface);
+  border:1px dashed var(--line);border-radius:8px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);
+  border-top:6px solid var(--chili);border-radius:8px;padding:30px}
+.login-box h1{font-size:1.6rem}
+.error-page{text-align:center;padding:60px 0}
+.error-page .code{font-family:Georgia,serif;font-size:5rem;color:var(--chili);margin:0;line-height:1}
+@media (max-width:560px){.row{grid-template-columns:1fr}}

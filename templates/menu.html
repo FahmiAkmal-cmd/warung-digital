@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Menu - Warung Digital{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Menu</h1><p class="sub" style="margin:0">{{ items|length }} item tersedia.</p></div>
+  {% if session.role == 'admin' %}<a class="btn" href="{{ url_for('menu_new') }}">Tambah menu</a>{% endif %}
+</div>
+{% if items %}
+<div class="scroll"><table>
+  <tr><th>Nama</th><th>Kategori</th><th class="num">Harga</th><th class="num">Stok</th>
+      {% if session.role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+  {% for m in items %}
+  <tr><td>{{ m.name }}</td><td>{{ m.category }}</td>
+      <td class="num">Rp {{ "{:,}".format(m.price).replace(",", ".") }}</td><td class="num">{{ m.stock }}</td>
+      {% if session.role == 'admin' %}
+      <td><div class="actions">
+        <a class="btn ghost sm" href="{{ url_for('menu_edit', item_id=m.id) }}">Ubah</a>
+        <form method="post" action="{{ url_for('menu_delete', item_id=m.id) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn danger sm" type="submit">Hapus</button>
+        </form></div></td>
+      {% endif %}</tr>
+  {% endfor %}
+</table></div>
+{% else %}<div class="empty">Belum ada menu. Tambahkan menu pertama.</div>{% endif %}
+{% endblock %}

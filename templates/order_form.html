@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Ubah' if order else 'Buat' }} pesanan - Warung Digital{% endblock %}
+{% block content %}
+<h1>{{ 'Ubah pesanan' if order else 'Buat pesanan' }}</h1>
+<p class="sub">Catat pesanan pelanggan per meja.</p>
+<form class="card" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label for="customer">Nama pelanggan</label>
+  <input id="customer" name="customer" maxlength="60" required value="{{ order.customer if order else '' }}">
+  <div class="row">
+    <div><label for="table_no">Nomor meja</label>
+      <input id="table_no" name="table_no" type="number" min="1" required value="{{ order.table_no if order else '' }}"></div>
+    <div><label for="qty">Jumlah</label>
+      <input id="qty" name="qty" type="number" min="1" max="100" required value="{{ order.qty if order else 1 }}"></div>
+  </div>
+  <label for="menu_id">Menu</label>
+  <select id="menu_id" name="menu_id">
+    {% for m in menu %}<option value="{{ m.id }}" {% if order and order.menu_id==m.id %}selected{% endif %}>{{ m.name }}</option>{% endfor %}
+  </select>
+  <label for="status">Status</label>
+  <select id="status" name="status">
+    {% for s in statuses %}<option {% if order and order.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <div class="form-actions">
+    <button class="btn" type="submit">Simpan pesanan</button>
+    <a class="btn ghost" href="{{ url_for('order_list') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}
